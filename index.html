@@ -484,10 +484,10 @@ dialog[open]{animation:enter .36s ease-out}
 .gift-base{z-index:3}.lid{z-index:4}.gift-light{z-index:5}.gift-stars{z-index:2}
 
 .invitation-card{
-  position:absolute;left:50%;top:55%;z-index:2;width:74cqw;height:38cqw;
+  position:absolute;left:50%;top:50%;z-index:2;width:74cqw;height:38cqw;
   visibility:hidden;opacity:0;pointer-events:none;transform-style:preserve-3d;
   perspective:140cqw;will-change:transform,opacity;
-  transform:translate(-50%,72%) scale(.48) rotateX(8deg) rotateZ(-4deg);
+  transform:translate(-50%,-50%) scale(.34) rotateX(7deg) rotateZ(-2deg);
 }
 .invitation-inside,.invitation-front{
   position:absolute;inset:0;box-sizing:border-box;overflow:hidden;
@@ -538,10 +538,10 @@ dialog[open]{animation:enter .36s ease-out}
   visibility:visible;animation:invite-card-rise 3.1s cubic-bezier(.16,.7,.22,1) both;
 }
 .opening .invitation-front{
-  animation:invite-card-unfold 1.05s cubic-bezier(.2,.72,.16,1) 1.92s both;
+  animation:invite-card-unfold .78s cubic-bezier(.2,.72,.16,1) 2.32s both;
 }
 .opening .invitation-inside{
-  animation:invite-inside-reveal .72s ease-out 1.98s both;
+  animation:invite-inside-reveal .72s ease-out 2.36s both;
 }
 @keyframes invite-box-settle{
   0%,18%{transform:translateY(0)}
@@ -563,11 +563,11 @@ dialog[open]{animation:enter .36s ease-out}
   72%,100%{opacity:0}
 }
 @keyframes invite-card-rise{
-  0%{opacity:0;transform:translate(-50%,72%) scale(.48) rotateX(8deg) rotateZ(-4deg)}
-  17%{opacity:1;transform:translate(-50%,55%) scale(.59) rotateX(6deg) rotateZ(-3deg)}
-  48%{opacity:1;transform:translate(-50%,5%) scale(.79) rotateX(2deg) rotateZ(-1.2deg)}
-  74%{opacity:1;transform:translate(-50%,-86%) scale(.93) rotateX(0) rotateZ(0)}
-  100%{opacity:1;transform:translate(-50%,-98%) scale(.96) rotateX(0) rotateZ(0)}
+  0%,12%{opacity:0;transform:translate(-50%,-50%) scale(.34) rotateX(7deg) rotateZ(-2deg)}
+  22%{opacity:1;transform:translate(-50%,-12%) scale(.38) rotateX(5deg) rotateZ(-1.5deg)}
+  48%{opacity:1;transform:translate(-50%,-65%) scale(.64) rotateX(2deg) rotateZ(-.5deg)}
+  74%{opacity:1;transform:translate(-50%,-108%) scale(.90) rotateX(0) rotateZ(0)}
+  100%{opacity:1;transform:translate(-50%,-120%) scale(.96) rotateX(0) rotateZ(0)}
 }
 @keyframes invite-card-unfold{
   0%,8%{transform:rotateY(0deg)}
@@ -578,7 +578,7 @@ dialog[open]{animation:enter .36s ease-out}
   100%{opacity:1;filter:blur(0)}
 }
 @media(prefers-reduced-motion:reduce){
-  .opening .invitation-card{animation:none;visibility:visible;opacity:1;transform:translate(-50%,-98%) scale(.96)}
+  .opening .invitation-card{animation:none;visibility:visible;opacity:1;transform:translate(-50%,-120%) scale(.96)}
   .opening .invitation-front{display:none}
   .opening .invitation-inside{animation:none;opacity:1}
   .opening .gift-base,.opening .lid{opacity:0}

@@ -415,27 +415,6 @@ dialog[open]{animation:enter .36s ease-out}
 .page.entering .painting{animation:reveal-art .84s cubic-bezier(.17,.75,.25,1)}
 .leaving{pointer-events:none}
 .leaving.cover,.leaving:not(.cover)>:not(.sealed),.leaving .sealed>*{animation:leave .25s ease-in forwards}
-.opening .cover>*:not(.gift){opacity:0;transform:translateY(-2cqw)}
-.opening .gift{animation:gift-rise 2.2s both}
-.opening .lid{opacity:1;animation:lift 2.2s cubic-bezier(.22,.66,.26,1) both}
-.opening .gift-light{animation:glow 2.2s ease-in-out both}
-.opening .gift-base{
-  animation:soften 2.2s both;
-  clip-path:polygon(0 54%,15% 54%,18.7% 44.5%,39% 72%,80% 45%,85% 55%,100% 55%,100% 100%,0 100%);
-}
-.opening .gift:before,.opening .gift:after{
-  content:"";position:absolute;left:19%;top:50%;width:62%;height:32cqw;transform:translateY(-54%);
-  background:linear-gradient(110deg,#9a5922,#ffe6a2 32%,#d09536 63%,#fff3bd);
-  clip-path:polygon(0 41%,66% 0,100% 48%,32.3% 100%);
-  z-index:-2;
-}
-.opening .gift:after{background:radial-gradient(ellipse,#fffef1 19%,#ffea9d 58%,#d58418);transform:translateY(-54%) scale(.93);z-index:-1}
-.opening .gift-stars:before{
-  content:"R & S";position:absolute;left:33%;top:34%;width:34%;padding:3cqw 0 1cqw;border:1px solid #c59b56;
-  font:400 7.6cqw var(--script);color:#8a4d20;box-shadow:0 0 4cqw #fff3c3;background:linear-gradient(130deg,#fffcf0,#fff6d9);
-  outline:.19cqw solid #dfba77;outline-offset:-1cqw;animation:monogram 1.48s ease-in-out both;
-}
-.opening .confetti{z-index:5}
 @keyframes enter{from{opacity:0;transform:translateY(3.7cqw)}to{opacity:1;transform:translateY(0)}}
 @keyframes leave{to{opacity:0;transform:translateX(var(--travel,-6cqw))}}
 @keyframes reveal-art{from{opacity:0;transform:translateY(4cqw)}to{opacity:1;transform:translateY(0)}}
@@ -478,112 +457,101 @@ dialog[open]{animation:enter .36s ease-out}
 }
 
 
-/* Page one: the closed invitation rises from the gift box, then unfolds. */
-.opening .gift-stars:before,.opening .gift-stars:after{content:none!important;display:none!important}
-.opening .gift-stars{animation:none!important}
-.gift-base{z-index:3}.lid{z-index:4}.gift-light{z-index:5}.gift-stars{z-index:2}
 
-.invitation-card{
-  position:absolute;left:50%;top:50%;z-index:2;width:74cqw;height:38cqw;
-  visibility:hidden;opacity:0;pointer-events:none;transform-style:preserve-3d;
-  perspective:140cqw;will-change:transform,opacity;
-  transform:translate(-50%,-50%) scale(.34) rotateX(7deg) rotateZ(-2deg);
+.unboxing,.portrait-frame{display:none}
+.opening .unboxing{display:block;position:absolute;inset:0;z-index:1;pointer-events:none}
+.opening .cover{animation:retire .58s both}
+@keyframes retire{from{visibility:visible}to{visibility:hidden}}
+.opening .cover>*:not(.gift){opacity:0;transform:translateY(-2.3cqw);transition:opacity .52s ease,transform .72s ease}
+.opening .cover .with-love,.opening .cover .grand{transform:translateY(2.6cqw)}
+.opening .cover .gift{opacity:0;transition:opacity .31s .04s ease-in}
+.opening .gift .gift-base,.opening .gift .gift-stars{animation-play-state:paused}
+.opening .page-index{opacity:0;transition:opacity .55s}
+.page-index{transition:opacity .45s}
+.coffer{
+  position:absolute;left:0;top:var(--hinge);margin-top:-32.5cqw;width:100%;height:65cqw;
+  animation:settle-box 2.18s both;
 }
-.invitation-inside,.invitation-front{
-  position:absolute;inset:0;box-sizing:border-box;overflow:hidden;
-  border:.28cqw solid #c69b59;border-radius:1.1cqw;
+.coffer .gift-base{
+  clip-path:polygon(0 55%,15% 55%,18.7% 44.6%,39% 72%,80% 45.6%,85% 55%,100% 55%,100% 100%,0 100%);
+  filter:url(#ivory-paper);
+  -webkit-mask-image:radial-gradient(ellipse 47% 46% at 50% 65%,#000 67%,transparent 99%),linear-gradient(black 91%,transparent 99%);mask-image:radial-gradient(ellipse 47% 46% at 50% 65%,#000 67%,transparent 99%),linear-gradient(black 91%,transparent 99%);
 }
-.invitation-inside{
-  z-index:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  gap:1.35cqw;padding:2.2cqw;
-  color:#6b1b2c;text-align:center;
-  background:linear-gradient(135deg,#fffdf7 0%,#fff8e9 55%,#f4e4c7 100%);
-  box-shadow:0 1.1cqw 2.1cqw #3a170d30,inset 0 0 0 .5cqw #fff9;
+.well{position:absolute;width:100%;height:100%;inset:0}
+.coffer .lid{opacity:1;transform-origin:48% 32%;animation:lift-lid 1.36s .13s both}
+.radiance,.box-halo{position:absolute;pointer-events:none}
+.radiance{
+  inset:11% 10% 10%;background:radial-gradient(ellipse,#fffef2 3%,#fff5c2a1 26%,#ffcb6455 45%,transparent 69%);
+  animation:golden-light 1.96s ease-in-out both;
 }
-.invitation-inside:before{
-  content:"";position:absolute;inset:1.65cqw;border:.16cqw solid #d9bd8d;
-  pointer-events:none;
+.box-halo{
+  left:0;width:100%;height:100cqw;top:var(--hinge);margin-top:-50cqw;
+  background:radial-gradient(closest-side,#fff7c9 0%,#ffdfa37a 48%,#fbd59536 68%,transparent);
+  animation:halo-rise 2.62s ease-in-out both;
 }
-.invite-inside-ornament{color:#b18442;font:400 3.8cqw/1 var(--serif);letter-spacing:.65cqw}
-.invite-inside-kicker{color:#987345;font:500 1.65cqw/1.2 var(--sans);letter-spacing:.18em;text-transform:uppercase}
-.invite-inside-names{color:#721b31;font:400 7.1cqw/.98 var(--script);white-space:nowrap}
-.invite-inside-names i{color:#b38a4c;font:400 4cqw var(--serif)}
-.invite-inside-date{color:#77552e;font:500 1.85cqw/1.25 var(--sans);letter-spacing:.1em;text-transform:uppercase}
-.invite-inside-footer{color:#a37a43;font:italic 2.7cqw/1.1 var(--serif)}
-.invitation-front{
-  z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  gap:1.15cqw;text-align:center;transform-origin:left center;
-  transform:rotateY(0deg);backface-visibility:hidden;transform-style:preserve-3d;
-  color:#fff0c9;background:
-    radial-gradient(ellipse at 50% 42%,#8e2940 0%,#6d142b 55%,#4b0b20 100%);
-  border:.42cqw solid #d0a45f;
-  box-shadow:0 .9cqw 2cqw #37100e36,inset 0 0 0 .6cqw #6a152a,inset 0 0 0 .85cqw #d5ab6c;
+.gold-dust{position:absolute;top:var(--hinge);left:0;right:0}
+.gold-dust i{
+  position:absolute;width:1.35cqw;height:1.35cqw;border-radius:50%;opacity:0;
+  background:radial-gradient(#ffffec 12%,#f4c567 54%,transparent 74%);
+  animation:float-gold 1.18s ease-out both;
 }
-.invitation-front:before{
-  content:"";position:absolute;inset:2.05cqw;border:.16cqw solid #d9b978;pointer-events:none;
+.gold-dust i:nth-child(3n+1){
+  width:2.65cqw;height:2.65cqw;background:linear-gradient(#e2a648,#fffbd3,#ecb046);
+  clip-path:polygon(50% 0,61% 39%,98% 50%,61% 61%,50% 100%,39% 61%,2% 50%,39% 39%);
 }
-.invite-cover-mark{color:#f4d797;font:500 3.2cqw/1 var(--serif);letter-spacing:.3em}
-.invite-cover-mark i{font-style:normal;color:#d4a75e;font-size:2.2cqw}
-.invite-cover-title{color:#fff2d1;font:400 8.1cqw/.9 var(--script);text-shadow:0 .3cqw .5cqw #2e0718}
-.invite-cover-sub{color:#e7c891;font:500 1.65cqw/1.2 var(--sans);letter-spacing:.2em;text-transform:uppercase}
+@keyframes settle-box{
+  0%{opacity:0}
+  12%{opacity:1}
+  0%,15%{transform:none}
+  57%{opacity:1}
+  100%{opacity:0;transform:translate3d(0,15cqw,0)}
+}
+@keyframes lift-lid{
+  0%{transform:translate3d(0,-50%,0) rotate(0);animation-timing-function:cubic-bezier(.4,0,.25,1)}
+  100%{transform:translate3d(-2cqw,-112%,0) rotate(-5.5deg);opacity:0}
+  55%{opacity:1}
+}
+@keyframes golden-light{
+  0%,100%{opacity:0;transform:scale(.65)}
+  49%{opacity:.94;transform:scale(1.07)}
+}
+@keyframes halo-rise{
+  0%{opacity:0;transform:scale(.67)}
+  46%{opacity:.9}
+  100%{opacity:0;transform:translateY(-23cqw) scale(1.13)}
+}
+@keyframes float-gold{
+  0%{opacity:0;transform:translate3d(0,0,0) scale(.35)}
+  27%{opacity:1}
+  100%{opacity:0;transform:translate3d(calc(var(--dx) * 1cqw),calc(var(--dy) * 1cqw),0) scale(.8)}
+}
+.opening .unveiling{z-index:3;pointer-events:none}
+.opening .portrait-frame{
+  display:block;position:absolute;left:-12.5%;top:-26%;width:125%;height:auto;
+  animation:fade-frame 2.27s both;
+}
+.opening .unveiling .painting{
+  transform-origin:50% 50%;
+  animation:lift-portrait 1.73s .86s cubic-bezier(.32,.07,.16,1) both;
+}
+.opening .unveiling .heading,.opening .unveiling .parents,.opening .unveiling .primary{
+  animation:reveal-copy .76s cubic-bezier(.17,.75,.25,1) both;
+}
+.opening .unveiling .heading{animation-delay:2.04s}
+.opening .unveiling .parents{animation-delay:2.16s}
+.opening .unveiling .primary{animation-delay:2.26s}
+@keyframes lift-portrait{
+  0%{opacity:0;transform:perspective(145cqw) translate3d(0,var(--rise),0) rotate(-12deg) rotateX(58deg) scale(.43)}
+  28%{opacity:1}
+  100%{opacity:1;transform:perspective(145cqw) translate3d(0,0,0) rotate(0) rotateX(0) scale(1)}
+}
+@keyframes fade-frame{0%,75%{opacity:1}100%{opacity:0}}
+@keyframes reveal-copy{from{opacity:0;transform:translate3d(0,3.6cqw,0)}to{opacity:1;transform:none}}
+.sprig,.lantern,.emblem:after,.courtyard:before,.coffer,.coffer .lid,.opening .couple-picture,.motif,.lotus{will-change:transform}
+.paper:before,.emblem:before,.canopy,.lantern:before,.masthead:before,.masthead:after,.motif:before{transform:translateZ(0)}
+.masthead:after{transform:translateZ(0) scaleX(-1)}
 
-.opening .gift{animation:invite-box-settle 3.1s ease-in-out both}
-.opening .lid{opacity:1;animation:invite-lid-lift 3.1s cubic-bezier(.2,.68,.2,1) both}
-.opening .gift-light{animation:invite-box-glow 3.1s ease-in-out both}
-.opening .gift-base{
-  animation:invite-box-front-fade 3.1s ease-in-out both;
-  clip-path:polygon(0 54%,15% 54%,18.7% 44.5%,39% 72%,80% 45%,85% 55%,100% 55%,100% 100%,0 100%);
-}
-.opening .invitation-card{
-  visibility:visible;animation:invite-card-rise 3.1s cubic-bezier(.16,.7,.22,1) both;
-}
-.opening .invitation-front{
-  animation:invite-card-unfold .78s cubic-bezier(.2,.72,.16,1) 2.32s both;
-}
-.opening .invitation-inside{
-  animation:invite-inside-reveal .72s ease-out 2.36s both;
-}
-@keyframes invite-box-settle{
-  0%,18%{transform:translateY(0)}
-  58%,100%{transform:translateY(-1.6cqw)}
-}
-@keyframes invite-lid-lift{
-  0%,13%{opacity:1;transform:translateY(-50%) rotate(0)}
-  43%{opacity:1;transform:translate(-1.4cqw,-88%) rotate(-9deg)}
-  69%,100%{opacity:0;transform:translate(-4cqw,-122%) rotate(-18deg)}
-}
-@keyframes invite-box-glow{
-  0%,12%{opacity:0;transform:scale(.25)}
-  45%,72%{opacity:.95;transform:scale(.9)}
-  100%{opacity:.15;transform:scale(1.35)}
-}
-@keyframes invite-box-front-fade{
-  0%,25%{opacity:1}
-  58%{opacity:.62}
-  72%,100%{opacity:0}
-}
-@keyframes invite-card-rise{
-  0%,12%{opacity:0;transform:translate(-50%,-50%) scale(.34) rotateX(7deg) rotateZ(-2deg)}
-  22%{opacity:1;transform:translate(-50%,-12%) scale(.38) rotateX(5deg) rotateZ(-1.5deg)}
-  48%{opacity:1;transform:translate(-50%,-65%) scale(.64) rotateX(2deg) rotateZ(-.5deg)}
-  74%{opacity:1;transform:translate(-50%,-108%) scale(.90) rotateX(0) rotateZ(0)}
-  100%{opacity:1;transform:translate(-50%,-120%) scale(.96) rotateX(0) rotateZ(0)}
-}
-@keyframes invite-card-unfold{
-  0%,8%{transform:rotateY(0deg)}
-  100%{transform:rotateY(-168deg)}
-}
-@keyframes invite-inside-reveal{
-  0%{opacity:.12;filter:blur(.5px)}
-  100%{opacity:1;filter:blur(0)}
-}
-@media(prefers-reduced-motion:reduce){
-  .opening .invitation-card{animation:none;visibility:visible;opacity:1;transform:translate(-50%,-120%) scale(.96)}
-  .opening .invitation-front{display:none}
-  .opening .invitation-inside{animation:none;opacity:1}
-  .opening .gift-base,.opening .lid{opacity:0}
-}
-/* On the venue page, navigation is primary; the map is a quiet utility link. */
+/* On the venue page/* On the venue page, navigation is primary; the map is a quiet utility link. */
 .venue .map-link{font-size:3.9cqw;color:#86582a;text-decoration:underline;text-decoration-color:#c5a778;text-underline-offset:.65cqw}
 .venue .actions{gap:1.35cqw}
 /* RSVP card, sized with the invitation's container units for mobile and desktop. */
@@ -686,23 +654,8 @@ dialog[open]{animation:enter .36s ease-out}
           <p class="hindi-pair" lang="hi">रश्मि <span>संग</span> श्रीराम</p>
           <p class="cover-date">Wednesday, 27<span>th</span> January 2027 <i>•</i> Patna, Bihar</p>
           <button class="gift" data-action="open" aria-label="Open the wedding box">
-            <span class="gift-base"></span><span class="gift-light"></span><span class="lid"></span>
-            <span class="gift-stars">
-              <span class="invitation-card" aria-hidden="true">
-                <span class="invitation-inside">
-                  <span class="invite-inside-ornament">✧ ❦ ✧</span>
-                  <span class="invite-inside-kicker">Together with our families</span>
-                  <span class="invite-inside-names">Rashmi <i>&amp;</i> Shriram</span>
-                  <span class="invite-inside-date">27 January 2027 · Patna, Bihar</span>
-                  <span class="invite-inside-footer">A celebration of love</span>
-                </span>
-                <span class="invitation-front">
-                  <span class="invite-cover-mark">R <i>✦</i> S</span>
-                  <span class="invite-cover-title">Wedding<br>Invitation</span>
-                  <span class="invite-cover-sub">Open with love</span>
-                </span>
-              </span>
-            </span>
+            <span class="gift-base"></span>
+            <span class="gift-stars"></span>
           </button>
           <p class="with-love">Open with love.</p>
           <button class="primary grand" data-action="open">Open Invitation<span class="jewel"><svg><use href="#heart"/></svg></span></button>
@@ -713,7 +666,36 @@ dialog[open]{animation:enter .36s ease-out}
             <h2>The Bride &amp; Groom</h2>
             <p class="subtitle" lang="hi">॥ शुभ विवाह ॥</p>
           </div>
-          <div class="painting couple-picture" aria-hidden="true"></div>
+          <div class="painting couple-picture" aria-hidden="true">
+            <svg class="portrait-frame" viewBox="0 0 240 302" fill="none">
+              <defs>
+                <linearGradient id="parchment" x2=".6" y2="1">
+                  <stop stop-color="#f8ebcf"/><stop offset=".36" stop-color="#fffdf5"/>
+                  <stop offset=".79" stop-color="#fff9ed"/><stop offset="1" stop-color="#faecd2"/>
+                </linearGradient>
+                <path id="arch" d="M120 3C98 28 56 14 48 46 Q18 47 19 77 Q5 82 5 103V267Q5 295 34 295H206Q235 295 235 267V103Q235 82 221 77Q222 47 192 46C184 14 142 28 120 3Z"/>
+                <g id="vine" stroke="#bc8b48" stroke-width="1">
+                  <path d="M20 221Q15 273 47 263T85 272Q92 284 101 271M29 256Q27 238 44 234Q54 230 49 223C57 227 54 239 42 241T29 256M32 262Q38 281 66 276"/>
+                  <path d="M36 245Q32 230 23 231Q23 241 36 245M43 264Q47 246 63 247Q62 257 43 264M73 265Q80 253 88 255Q87 263 73 265M82 276Q77 285 67 282Q69 273 82 276" fill="#e2ca8d"/>
+                  <g transform="translate(54 268) rotate(18)" stroke="#bd8063" stroke-width=".75" fill="#efb0a0">
+                    <path d="M0 3Q-11 4-14-9Q-3-8 0 0Q4-9 15-9Q12 4 0 3Z"/>
+                    <path d="M0 3Q-10-5 0-17Q10-5 0 3Z" fill="#fbd5c1"/>
+                    <circle r="2.5" cy="2" fill="#d39939"/>
+                  </g>
+                </g>
+              </defs>
+              <use href="#arch" transform="translate(0 4)" fill="#ad713a" stroke="#bc873f" stroke-width="3" opacity=".25"/>
+              <use href="#arch" fill="url(#parchment)" stroke="url(#goldEdge)" stroke-width="3.5"/>
+              <use href="#arch" transform="translate(6 7) scale(.95)" stroke="#c5944a" stroke-width="1.2"/>
+              <use href="#arch" transform="translate(10 12) scale(.917)" stroke="#bf8733" stroke-width="1.3" stroke-dasharray=".5 4"/>
+              <use href="#vine"/><use href="#vine" transform="translate(240 0) scale(-1 1)"/>
+              <g stroke="#ba8335" stroke-width="1.2">
+                <path d="M94 264Q109 279 120 270Q131 279 146 264M120 269Q110 252 120 243Q130 252 120 269M120 269Q119 254 103 253Q107 267 120 269Q121 254 137 253Q133 267 120 269Z" fill="#f3d3a3"/>
+                <path d="M120 17L124 27L120 36L116 27Z" fill="#ecc076"/>
+                <path d="M115 28Q105 24 88 36Q106 29 120 42Q134 29 152 36Q135 24 125 28"/>
+              </g>
+            </svg>
+          </div>
           <div class="parents">
             <h3>Rashmi <small>(Sona)</small></h3>
             <p lang="hi">सुपुत्री श्रीमती चन्द्रकला कुमारी एवं श्री गणेश कुमार</p>
@@ -873,6 +855,32 @@ dialog[open]{animation:enter .36s ease-out}
       </footer>
       <div class="breeze" aria-hidden="true"></div>
       <div class="confetti" aria-hidden="true"></div>
+
+      <div class="unboxing" aria-hidden="true">
+        <div class="box-halo"></div>
+        <div class="coffer">
+          <span class="gift-base"></span>
+          <svg class="well" viewBox="0 0 1000 650" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="goldEdge" x2="1" y2=".4">
+                <stop stop-color="#8c4c15"/><stop offset=".23" stop-color="#fff1ab"/><stop offset=".48" stop-color="#cc8e3b"/>
+                <stop offset=".7" stop-color="#ffefb1"/><stop offset=".9" stop-color="#d29644"/><stop offset="1" stop-color="#fff7aa"/>
+              </linearGradient>
+              <radialGradient id="cofferGlow">
+                <stop stop-color="#fffef1"/><stop offset=".54" stop-color="#ffecb4"/>
+                <stop offset=".92" stop-color="#f4bd72"/><stop offset="1" stop-color="#a36337"/>
+              </radialGradient>
+            </defs>
+            <path d="M188 289L599 155L800 299L802 313L391 496L188 305Z" fill="url(#goldEdge)" stroke="#a76025"/>
+            <path d="M188 289L599 155L800 299L391 480Z" fill="url(#goldEdge)" stroke="#fff8b7"/>
+            <path d="M207 293L597 166L780 298L393 466Z" fill="url(#cofferGlow)" stroke="#aa6019" stroke-width="4"/>
+            <path d="M219 294L596 174L766 297L394 457Z" stroke="#ffefac" stroke-dasharray="2 6" stroke-width="3"/>
+          </svg>
+          <span class="radiance"></span>
+          <span class="lid"></span>
+        </div>
+        <div class="gold-dust"></div>
+      </div>
       <div class="sr" id="announce" aria-live="polite" aria-atomic="true"></div>
       <div id="toast" role="status" hidden></div>
       <dialog id="nav" aria-labelledby="nav-heading">
@@ -1001,19 +1009,16 @@ dialog[open]{animation:enter .36s ease-out}
     const newPage = pages[next];
     const moveFocus = oldPage.contains(document.activeElement);
     one('#toast').hidden = true;
-    oldPage.classList.remove('entering');
+    oldPage.classList.remove('entering','unveiling');
     oldPage.inert = true;
     if (unbox && !motion.matches) {
-      book.classList.add('opening');
-      await sleep(520);
-      shower(44, true);
-      await sleep(2580);
+      await presentInvitation(oldPage,newPage);
     } else {
       oldPage.style.setProperty('--travel', index > page ? '-6cqw' : '6cqw');
       oldPage.classList.add('leaving');
       await sleep(240);
     }
-    if (next !== 0) await Promise.race([ready, sleep(240)]);
+    if (next !== 0 && !unbox) await Promise.race([ready, sleep(240)]);
     oldPage.hidden = true;
     oldPage.inert = false;
     oldPage.classList.remove('leaving');
@@ -1032,7 +1037,7 @@ dialog[open]{animation:enter .36s ease-out}
       one('.diya-picture').setAttribute('aria-label','Shower the couple with flower petals');
     }
     newPage.hidden = false;
-    newPage.classList.add('entering');
+    if (!newPage.classList.contains('unveiling')) newPage.classList.add('entering');
     if (moveFocus) newPage.focus({preventScroll:true});
     if (matchMedia('(orientation:landscape) and (max-height:545px)').matches) {
       book.scrollIntoView({block:'start'});
@@ -1047,6 +1052,61 @@ dialog[open]{animation:enter .36s ease-out}
 
   function turn(direction) {
     return goTo(page + direction, page === 0 && direction > 0);
+  }
+
+  // Measure the box and the resting portrait so it emerges from the real lid position.
+  function presentInvitation(cover,portrait) {
+    const box=one('.gift-base',cover).getBoundingClientRect();
+    const bounds=book.getBoundingClientRect();
+    const center=box.top+box.height/2;
+    const units=distance=>(distance*100/bounds.width).toFixed(3)+'cqw';
+    const cqw=CSS.supports('width','1cqw') ? units : distance=>distance+'px';
+    book.style.setProperty('--hinge',cqw(center-bounds.top));
+    portrait.inert=true;
+    portrait.hidden=false;
+    const picture=one('.couple-picture',portrait).getBoundingClientRect();
+    book.style.setProperty('--rise',cqw(center-picture.top-picture.height/2));
+    portrait.classList.add('unveiling');
+    book.classList.add('opening');
+    const started=performance.now();
+    return new Promise(resolve=>{
+      const last=one('.primary',portrait);
+      const timeout=setTimeout(finish,3500);
+      function finish(){
+        clearTimeout(timeout);
+        book.removeEventListener('click',skip,true);
+        motion.removeEventListener?.('change',finish);
+        last.removeEventListener('animationend',ended);
+        portrait.inert=false;
+        resolve();
+      }
+      function ended(event){
+        if(event.animationName==='reveal-copy') finish();
+      }
+      function skip(event){
+        if(event.target.closest('.song')) return;
+        event.stopImmediatePropagation();event.preventDefault();
+        if(performance.now()-started>400)finish();
+      }
+      last.addEventListener('animationend',ended);
+      book.addEventListener('click',skip,true);
+      motion.addEventListener?.('change',finish);
+    });
+  }
+
+  function addGoldDust() {
+    const dots=one('.gold-dust');
+    const paths=[[-21,-8,31], [21,9,28], [-9,-15,43], [14,12,38],
+      [-17,-6,24], [6,16,35], [-23,-9,25], [22,12,39], [-8,-17,28], [12,17,26],
+      [-16,-13,31], [20,8,24], [-25,-9,37], [16,12,33]];
+    paths.forEach(([x,dx,dy],i)=>{
+      const dot=document.createElement('i');
+      dot.style.left=(50+x)+'%';
+      dot.style.setProperty('--dx',dx);
+      dot.style.setProperty('--dy',-dy);
+      dot.style.animationDelay=(.4+i*.071)+'s';
+      dots.append(dot);
+    });
   }
 
   function addSparkles() {
@@ -1404,6 +1464,7 @@ dialog[open]{animation:enter .36s ease-out}
   gallery.addEventListener('close', () => one('.photo').classList.remove('large'));
   decorate();
   addSparkles();
+  addGoldDust();
   updateIndex();
   updateCountdown();
   setInterval(updateCountdown, 30000);

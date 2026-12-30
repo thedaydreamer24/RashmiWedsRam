@@ -478,16 +478,111 @@ dialog[open]{animation:enter .36s ease-out}
 }
 
 
-/* Keepsake card rises from behind the box front as the lid opens. */
+/* Page one: the closed invitation rises from the gift box, then unfolds. */
 .opening .gift-stars:before,.opening .gift-stars:after{content:none!important;display:none!important}
 .opening .gift-stars{animation:none!important}
-/* Let the original soften animation fade the closed box front away. */
 .gift-base{z-index:3}.lid{z-index:4}.gift-light{z-index:5}.gift-stars{z-index:2}
-.monogram-card{position:absolute;left:50%;top:56%;z-index:2;box-sizing:border-box;width:26cqw;height:15.8cqw;max-width:156px;max-height:95px;display:grid;place-items:center;padding:1cqw 1.6cqw 2.7cqw;border:1px solid #c59b56;border-radius:1.1cqw;outline:.16cqw solid #dfba77;outline-offset:-.72cqw;background:linear-gradient(135deg,#fffdf8 0%,#fff8e8 53%,#f4e1bc 100%);box-shadow:0 .8cqw 1.7cqw #39150330,0 0 1.8cqw #fff3c355;color:#8a4d20;font:400 5.25cqw/1 var(--script);letter-spacing:.025em;text-shadow:0 .18cqw 0 #fff;opacity:0;visibility:hidden;pointer-events:none;transform:translate(-50%,64%) scale(.72) rotate(-6deg);will-change:transform,opacity}
-.monogram-card:after{content:'RASHMI  &  SHRIRAM';position:absolute;left:0;right:0;bottom:1.65cqw;color:#9c7540;font:500 1.32cqw/1 var(--sans);letter-spacing:.13em}
-.opening .monogram-card{visibility:visible;animation:monogram-emerge 2.2s cubic-bezier(.18,.62,.24,1) both}
-@keyframes monogram-emerge{0%{opacity:0;transform:translate(-50%,70%) scale(.7) rotate(-6deg)}22%{opacity:.03;transform:translate(-50%,62%) scale(.73) rotate(-5deg)}44%{opacity:.28;transform:translate(-50%,30%) scale(.79) rotate(-3deg)}64%{opacity:.78;transform:translate(-50%,-28%) scale(.89) rotate(-1.2deg)}82%,100%{opacity:1;transform:translate(-50%,-108%) scale(.96) rotate(0)}}
-@media(prefers-reduced-motion:reduce){.opening .monogram-card{animation:none;opacity:1;visibility:visible;transform:translate(-50%,-108%)}}
+
+.invitation-card{
+  position:absolute;left:50%;top:55%;z-index:2;width:74cqw;height:38cqw;
+  visibility:hidden;opacity:0;pointer-events:none;transform-style:preserve-3d;
+  perspective:140cqw;will-change:transform,opacity;
+  transform:translate(-50%,72%) scale(.48) rotateX(8deg) rotateZ(-4deg);
+}
+.invitation-inside,.invitation-front{
+  position:absolute;inset:0;box-sizing:border-box;overflow:hidden;
+  border:.28cqw solid #c69b59;border-radius:1.1cqw;
+}
+.invitation-inside{
+  z-index:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:1.35cqw;padding:2.2cqw;
+  color:#6b1b2c;text-align:center;
+  background:linear-gradient(135deg,#fffdf7 0%,#fff8e9 55%,#f4e4c7 100%);
+  box-shadow:0 1.1cqw 2.1cqw #3a170d30,inset 0 0 0 .5cqw #fff9;
+}
+.invitation-inside:before{
+  content:"";position:absolute;inset:1.65cqw;border:.16cqw solid #d9bd8d;
+  pointer-events:none;
+}
+.invite-inside-ornament{color:#b18442;font:400 3.8cqw/1 var(--serif);letter-spacing:.65cqw}
+.invite-inside-kicker{color:#987345;font:500 1.65cqw/1.2 var(--sans);letter-spacing:.18em;text-transform:uppercase}
+.invite-inside-names{color:#721b31;font:400 7.1cqw/.98 var(--script);white-space:nowrap}
+.invite-inside-names i{color:#b38a4c;font:400 4cqw var(--serif)}
+.invite-inside-date{color:#77552e;font:500 1.85cqw/1.25 var(--sans);letter-spacing:.1em;text-transform:uppercase}
+.invite-inside-footer{color:#a37a43;font:italic 2.7cqw/1.1 var(--serif)}
+.invitation-front{
+  z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:1.15cqw;text-align:center;transform-origin:left center;
+  transform:rotateY(0deg);backface-visibility:hidden;transform-style:preserve-3d;
+  color:#fff0c9;background:
+    radial-gradient(ellipse at 50% 42%,#8e2940 0%,#6d142b 55%,#4b0b20 100%);
+  border:.42cqw solid #d0a45f;
+  box-shadow:0 .9cqw 2cqw #37100e36,inset 0 0 0 .6cqw #6a152a,inset 0 0 0 .85cqw #d5ab6c;
+}
+.invitation-front:before{
+  content:"";position:absolute;inset:2.05cqw;border:.16cqw solid #d9b978;pointer-events:none;
+}
+.invite-cover-mark{color:#f4d797;font:500 3.2cqw/1 var(--serif);letter-spacing:.3em}
+.invite-cover-mark i{font-style:normal;color:#d4a75e;font-size:2.2cqw}
+.invite-cover-title{color:#fff2d1;font:400 8.1cqw/.9 var(--script);text-shadow:0 .3cqw .5cqw #2e0718}
+.invite-cover-sub{color:#e7c891;font:500 1.65cqw/1.2 var(--sans);letter-spacing:.2em;text-transform:uppercase}
+
+.opening .gift{animation:invite-box-settle 3.1s ease-in-out both}
+.opening .lid{opacity:1;animation:invite-lid-lift 3.1s cubic-bezier(.2,.68,.2,1) both}
+.opening .gift-light{animation:invite-box-glow 3.1s ease-in-out both}
+.opening .gift-base{
+  animation:invite-box-front-fade 3.1s ease-in-out both;
+  clip-path:polygon(0 54%,15% 54%,18.7% 44.5%,39% 72%,80% 45%,85% 55%,100% 55%,100% 100%,0 100%);
+}
+.opening .invitation-card{
+  visibility:visible;animation:invite-card-rise 3.1s cubic-bezier(.16,.7,.22,1) both;
+}
+.opening .invitation-front{
+  animation:invite-card-unfold 1.05s cubic-bezier(.2,.72,.16,1) 1.92s both;
+}
+.opening .invitation-inside{
+  animation:invite-inside-reveal .72s ease-out 1.98s both;
+}
+@keyframes invite-box-settle{
+  0%,18%{transform:translateY(0)}
+  58%,100%{transform:translateY(-1.6cqw)}
+}
+@keyframes invite-lid-lift{
+  0%,13%{opacity:1;transform:translateY(-50%) rotate(0)}
+  43%{opacity:1;transform:translate(-1.4cqw,-88%) rotate(-9deg)}
+  69%,100%{opacity:0;transform:translate(-4cqw,-122%) rotate(-18deg)}
+}
+@keyframes invite-box-glow{
+  0%,12%{opacity:0;transform:scale(.25)}
+  45%,72%{opacity:.95;transform:scale(.9)}
+  100%{opacity:.15;transform:scale(1.35)}
+}
+@keyframes invite-box-front-fade{
+  0%,25%{opacity:1}
+  58%{opacity:.62}
+  72%,100%{opacity:0}
+}
+@keyframes invite-card-rise{
+  0%{opacity:0;transform:translate(-50%,72%) scale(.48) rotateX(8deg) rotateZ(-4deg)}
+  17%{opacity:1;transform:translate(-50%,55%) scale(.59) rotateX(6deg) rotateZ(-3deg)}
+  48%{opacity:1;transform:translate(-50%,5%) scale(.79) rotateX(2deg) rotateZ(-1.2deg)}
+  74%{opacity:1;transform:translate(-50%,-86%) scale(.93) rotateX(0) rotateZ(0)}
+  100%{opacity:1;transform:translate(-50%,-98%) scale(.96) rotateX(0) rotateZ(0)}
+}
+@keyframes invite-card-unfold{
+  0%,8%{transform:rotateY(0deg)}
+  100%{transform:rotateY(-168deg)}
+}
+@keyframes invite-inside-reveal{
+  0%{opacity:.12;filter:blur(.5px)}
+  100%{opacity:1;filter:blur(0)}
+}
+@media(prefers-reduced-motion:reduce){
+  .opening .invitation-card{animation:none;visibility:visible;opacity:1;transform:translate(-50%,-98%) scale(.96)}
+  .opening .invitation-front{display:none}
+  .opening .invitation-inside{animation:none;opacity:1}
+  .opening .gift-base,.opening .lid{opacity:0}
+}
 /* On the venue page, navigation is primary; the map is a quiet utility link. */
 .venue .map-link{font-size:3.9cqw;color:#86582a;text-decoration:underline;text-decoration-color:#c5a778;text-underline-offset:.65cqw}
 .venue .actions{gap:1.35cqw}
@@ -592,7 +687,22 @@ dialog[open]{animation:enter .36s ease-out}
           <p class="cover-date">Wednesday, 27<span>th</span> January 2027 <i>•</i> Patna, Bihar</p>
           <button class="gift" data-action="open" aria-label="Open the wedding box">
             <span class="gift-base"></span><span class="gift-light"></span><span class="lid"></span>
-            <span class="gift-stars"><span class="monogram-card" aria-hidden="true">R &amp; S</span></span>
+            <span class="gift-stars">
+              <span class="invitation-card" aria-hidden="true">
+                <span class="invitation-inside">
+                  <span class="invite-inside-ornament">✧ ❦ ✧</span>
+                  <span class="invite-inside-kicker">Together with our families</span>
+                  <span class="invite-inside-names">Rashmi <i>&amp;</i> Shriram</span>
+                  <span class="invite-inside-date">27 January 2027 · Patna, Bihar</span>
+                  <span class="invite-inside-footer">A celebration of love</span>
+                </span>
+                <span class="invitation-front">
+                  <span class="invite-cover-mark">R <i>✦</i> S</span>
+                  <span class="invite-cover-title">Wedding<br>Invitation</span>
+                  <span class="invite-cover-sub">Open with love</span>
+                </span>
+              </span>
+            </span>
           </button>
           <p class="with-love">Open with love.</p>
           <button class="primary grand" data-action="open">Open Invitation<span class="jewel"><svg><use href="#heart"/></svg></span></button>
@@ -895,9 +1005,9 @@ dialog[open]{animation:enter .36s ease-out}
     oldPage.inert = true;
     if (unbox && !motion.matches) {
       book.classList.add('opening');
-      await sleep(440);
-      shower(36, true);
-      await sleep(1760);
+      await sleep(520);
+      shower(44, true);
+      await sleep(2580);
     } else {
       oldPage.style.setProperty('--travel', index > page ? '-6cqw' : '6cqw');
       oldPage.classList.add('leaving');

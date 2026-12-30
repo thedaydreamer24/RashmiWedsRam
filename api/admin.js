@@ -54,7 +54,9 @@ async function readAllRecords() {
         name: String(row.name || ''),
         attendance: row.attendance === 'yes' ? 'yes' : 'no',
         message: String(row.message || ''),
-        createdAt: String(row.createdAt || blob.uploadedAt || '')
+        createdAt: String(row.createdAt || blob.uploadedAt || ''),
+        notificationStatus: ['sent', 'failed', 'pending', 'not_configured'].includes(row.notificationStatus) ? row.notificationStatus : 'not_configured',
+        notificationError: String(row.notificationError || '')
       };
     } catch (error) {
       console.error('Could not read an RSVP record:', error?.message || error);

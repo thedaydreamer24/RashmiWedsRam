@@ -747,7 +747,7 @@ dialog[open]{animation:enter .36s ease-out}
               <textarea id="rsvp-message" name="message" maxlength="500" placeholder="Share a note or let us know anything we should know."></textarea>
             </div>
             <button class="primary rsvp-submit" type="submit">Send RSVP <svg><use href="#arrow"></use></svg></button>
-            <p class="rsvp-note" id="rsvp-note">WhatsApp will open with your RSVP ready. Please tap Send to confirm.</p>
+            <p class="rsvp-note" id="rsvp-note">Your response will be saved securely. Thank you for letting us know.</p>
           </form>
         </section>
       </div>
@@ -1180,24 +1180,23 @@ dialog[open]{animation:enter .36s ease-out}
     const attendance = String(form.get('attendance') || 'yes');
     const note = String(form.get('message') || '').trim();
     const website = String(form.get('website') || '').trim();
-    const body = ['Wedding RSVP — Rashmi & Shriram','','Name: ' + name,'Response: ' + (attendance === 'yes' ? 'YES — Joyfully accepts' : 'NO — Regretfully declines'),note ? 'Note: ' + note : ''].filter(Boolean).join('\n');
-    const whatsapp = 'https://wa.me/918541020160?text=' + encodeURIComponent(body);
-    const popup = window.open('about:blank', '_blank');
     submitButton.disabled = true;
     submitButton.textContent = 'Saving your RSVP…';
     noteElement.textContent = 'Saving your response securely…';
     try {
-      const response = await fetch('/api/rsvp', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,attendance,message:note,website})});
+      const response = await fetch('/api/rsvp', {
+        method: 'POST',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({name, attendance, message: note, website})
+      });
       const result = await response.json();
       if (!response.ok || !result.success) throw new Error(result.error || 'Unable to save your RSVP.');
-      noteElement.textContent = 'Your RSVP has been saved. WhatsApp is ready — please tap Send to notify the family.';
+      noteElement.textContent = 'Your RSVP has been saved. Thank you!';
       submitButton.textContent = 'RSVP Saved';
-      if (popup) popup.location.href = whatsapp;
-      else { const link=document.createElement('a'); link.href=whatsapp; link.target='_blank'; link.rel='noopener'; link.className='text-link'; link.style.cssText='display:block;text-align:center;margin-top:.6rem'; link.textContent='Continue to WhatsApp to send'; noteElement.after(link); }
       rsvpForm.querySelectorAll('input,select,textarea').forEach(field => field.disabled = true);
     } catch (error) {
-      if (popup) popup.close();
-      submitButton.disabled = false; submitButton.textContent = 'Send RSVP';
+      submitButton.disabled = false;
+      submitButton.textContent = 'Send RSVP';
       noteElement.textContent = error.message || 'We could not save your RSVP. Please try again.';
     }
   });

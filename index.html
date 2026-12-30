@@ -416,11 +416,11 @@ dialog[open]{animation:enter .36s ease-out}
 .leaving{pointer-events:none}
 .leaving.cover,.leaving:not(.cover)>:not(.sealed),.leaving .sealed>*{animation:leave .25s ease-in forwards}
 .opening .cover>*:not(.gift){opacity:0;transform:translateY(-2cqw)}
-.opening .gift{animation:gift-rise 1.56s both}
-.opening .lid{opacity:1;animation:lift 1.52s cubic-bezier(.22,.66,.26,1) both}
-.opening .gift-light{animation:glow 1.48s ease-in-out both}
+.opening .gift{animation:gift-rise 2.2s both}
+.opening .lid{opacity:1;animation:lift 2.2s cubic-bezier(.22,.66,.26,1) both}
+.opening .gift-light{animation:glow 2.2s ease-in-out both}
 .opening .gift-base{
-  animation:soften 1.44s both;
+  animation:soften 2.2s both;
   clip-path:polygon(0 54%,15% 54%,18.7% 44.5%,39% 72%,80% 45%,85% 55%,100% 55%,100% 100%,0 100%);
 }
 .opening .gift:before,.opening .gift:after{
@@ -481,29 +481,30 @@ dialog[open]{animation:enter .36s ease-out}
 /* Refined gift reveal: a centered keepsake card rises cleanly from the box. */
 .opening .gift-stars:before{content:none!important;display:none!important}
 .monogram-card{
-  position:absolute;left:50%;top:57%;z-index:8;box-sizing:border-box;
-  width:47cqw;height:29cqw;max-width:280px;max-height:172px;
-  display:grid;place-items:center;padding:2cqw 3cqw;
-  border:1px solid #c59b56;border-radius:1.7cqw;
-  outline:.2cqw solid #dfba77;outline-offset:-1.1cqw;
-  background:linear-gradient(135deg,#fffdf5 0%,#fff8e8 53%,#f4e1bc 100%);
-  box-shadow:0 1.7cqw 3.2cqw #39150338,0 0 4.5cqw #fff3c3;
-  color:#8a4d20;font:400 10.2cqw/1 var(--script);letter-spacing:.035em;
-  text-shadow:0 .35cqw 0 #fff;opacity:0;visibility:hidden;pointer-events:none;
-  transform:translate(-50%,18%) scale(.76) rotate(-7deg);
+  position:absolute;left:50%;top:55%;z-index:8;box-sizing:border-box;
+  width:33cqw;height:20cqw;max-width:198px;max-height:120px;
+  display:grid;place-items:center;padding:1.4cqw 2cqw;
+  border:1px solid #c59b56;border-radius:1.25cqw;
+  outline:.17cqw solid #dfba77;outline-offset:-.85cqw;
+  background:linear-gradient(135deg,#fffdf8 0%,#fff8e8 53%,#f4e1bc 100%);
+  box-shadow:0 1.1cqw 2.4cqw #3915032a,0 0 3cqw #fff3c380;
+  color:#8a4d20;font:400 7.4cqw/1 var(--script);letter-spacing:.035em;
+  text-shadow:0 .25cqw 0 #fff;opacity:0;visibility:hidden;pointer-events:none;
+  transform:translate(-50%,38%) scale(.86) rotate(-5deg);
 }
 .monogram-card:after{
-  content:'RASHMI  &  SHRIRAM';position:absolute;left:0;right:0;bottom:3.1cqw;
-  color:#9c7540;font:500 2.45cqw/1 var(--sans);letter-spacing:.19em;
+  content:'RASHMI  &  SHRIRAM';position:absolute;left:0;right:0;bottom:2.15cqw;
+  color:#9c7540;font:500 1.75cqw/1 var(--sans);letter-spacing:.16em;
 }
-.opening .monogram-card{visibility:visible;animation:monogram-emerge 1.48s cubic-bezier(.18,.72,.24,1) both}
+.opening .monogram-card{visibility:visible;animation:monogram-emerge 2.2s cubic-bezier(.2,.6,.25,1) both}
 @keyframes monogram-emerge{
-  0%,17%{opacity:0;transform:translate(-50%,18%) scale(.76) rotate(-7deg)}
-  40%{opacity:1;transform:translate(-50%,-57%) scale(1.045) rotate(1.2deg)}
-  52%,79%{opacity:1;transform:translate(-50%,-57%) scale(1) rotate(0)}
-  100%{opacity:0;transform:translate(-50%,-133%) scale(.94) rotate(3deg)}
+  0%{opacity:0;transform:translate(-50%,38%) scale(.86) rotate(-5deg)}
+  24%{opacity:.08;transform:translate(-50%,27%) scale(.89) rotate(-4deg)}
+  50%{opacity:.82;transform:translate(-50%,-26%) scale(.97) rotate(-1deg)}
+  64%,82%{opacity:1;transform:translate(-50%,-55%) scale(1) rotate(0)}
+  100%{opacity:0;transform:translate(-50%,-119%) scale(.98) rotate(1.5deg)}
 }
-@media(prefers-reduced-motion:reduce){.opening .monogram-card{animation:none;opacity:1;visibility:visible;transform:translate(-50%,-57%)}}
+@media(prefers-reduced-motion:reduce){.opening .monogram-card{animation:none;opacity:1;visibility:visible;transform:translate(-50%,-55%)}}
 /* On the venue page, navigation is primary; the map is a quiet utility link. */
 .venue .map-link{font-size:3.9cqw;color:#86582a;text-decoration:underline;text-decoration-color:#c5a778;text-underline-offset:.65cqw}
 .venue .actions{gap:1.35cqw}
@@ -735,7 +736,8 @@ dialog[open]{animation:enter .36s ease-out}
             <p class="countdown"></p>
           </div>
           <div class="actions">
-            <button class="primary" data-action="calendar"><svg><use href="#calendar-icon"/></svg>Save Both Dates</button>
+            <button class="primary" data-action="next">Continue to RSVP <svg><use href="#arrow"/></svg></button>
+            <button class="text-link" data-action="calendar"><svg><use href="#calendar-icon"/></svg>Save Both Dates</button>
           </div>
         </section>
         <section aria-label="RSVP" class="page rsvp" data-label="your RSVP" hidden="">
@@ -767,7 +769,7 @@ dialog[open]{animation:enter .36s ease-out}
               <textarea id="rsvp-message" name="message" maxlength="500" placeholder="Share a note or let us know anything we should know."></textarea>
             </div>
             <button class="primary rsvp-submit" type="submit">Send RSVP <svg><use href="#arrow"></use></svg></button>
-            <p class="rsvp-note" id="rsvp-note">Your email app will open with your RSVP details filled in.</p>
+            <p class="rsvp-note" id="rsvp-note">WhatsApp will open with your RSVP ready. Please tap Send to confirm.</p>
           </form>
         </section>
       </div>
@@ -917,7 +919,7 @@ dialog[open]{animation:enter .36s ease-out}
       book.classList.add('opening');
       await sleep(440);
       shower(36, true);
-      await sleep(1030);
+      await sleep(1760);
     } else {
       oldPage.style.setProperty('--travel', index > page ? '-6cqw' : '6cqw');
       oldPage.classList.add('leaving');
@@ -1198,18 +1200,17 @@ dialog[open]{animation:enter .36s ease-out}
     const attendance = String(form.get('attendance') || 'Joyfully accepts');
     const guests = attendance === 'Joyfully accepts' ? String(form.get('guests') || '1') : '0';
     const note = String(form.get('message') || '').trim();
-    const subject = 'Wedding RSVP — Rashmi & Shriram';
     const body = [
-      'Wedding RSVP for Rashmi & Shriram',
+      'Wedding RSVP — Rashmi & Shriram',
       '',
       'Name: ' + name,
       'Response: ' + attendance,
       'Number of guests: ' + guests,
       note ? 'Note: ' + note : ''
     ].filter(Boolean).join('\n');
-    const mailto = 'mailto:payal.mona2402@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-    window.location.href = mailto;
-    one('#rsvp-note').textContent = 'Your email app should open with your RSVP ready to send.';
+    const whatsapp = 'https://wa.me/918541020160?text=' + encodeURIComponent(body);
+    one('#rsvp-note').textContent = 'WhatsApp will open with your RSVP ready. Please tap Send to confirm.';
+    window.location.href = whatsapp;
   });
 
   book.addEventListener('click',e => {

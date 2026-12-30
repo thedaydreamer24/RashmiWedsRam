@@ -481,7 +481,7 @@ dialog[open]{animation:enter .36s ease-out}
 /* Keepsake card rises from behind the box front as the lid opens. */
 .opening .gift-stars:before,.opening .gift-stars:after{content:none!important;display:none!important}
 .opening .gift-stars{animation:none!important}
-.opening .gift-base{animation:none!important;clip-path:none!important;opacity:1!important}
+/* Let the original soften animation fade the closed box front away. */
 .gift-base{z-index:3}.lid{z-index:4}.gift-light{z-index:5}.gift-stars{z-index:2}
 .monogram-card{position:absolute;left:50%;top:56%;z-index:2;box-sizing:border-box;width:26cqw;height:15.8cqw;max-width:156px;max-height:95px;display:grid;place-items:center;padding:1cqw 1.6cqw 2.7cqw;border:1px solid #c59b56;border-radius:1.1cqw;outline:.16cqw solid #dfba77;outline-offset:-.72cqw;background:linear-gradient(135deg,#fffdf8 0%,#fff8e8 53%,#f4e1bc 100%);box-shadow:0 .8cqw 1.7cqw #39150330,0 0 1.8cqw #fff3c355;color:#8a4d20;font:400 5.25cqw/1 var(--script);letter-spacing:.025em;text-shadow:0 .18cqw 0 #fff;opacity:0;visibility:hidden;pointer-events:none;transform:translate(-50%,64%) scale(.72) rotate(-6deg);will-change:transform,opacity}
 .monogram-card:after{content:'RASHMI  &  SHRIRAM';position:absolute;left:0;right:0;bottom:1.65cqw;color:#9c7540;font:500 1.32cqw/1 var(--sans);letter-spacing:.13em}

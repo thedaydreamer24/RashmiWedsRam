@@ -25,16 +25,19 @@ export default async function handler(req, res) {
 
     const name = typeof body.name === 'string' ? body.name.trim().replace(/\s+/g, ' ') : '';
     const attendance = body.attendance === 'yes' ? 'yes' : body.attendance === 'no' ? 'no' : '';
+    const side = body.side === 'bride' ? 'bride' : body.side === 'groom' ? 'groom' : '';
     const message = typeof body.message === 'string' ? body.message.trim() : '';
 
     if (!name || name.length > 100) return send(res, 400, { success: false, error: 'Please enter your name (up to 100 characters).' });
     if (!attendance) return send(res, 400, { success: false, error: 'Please choose Yes or No.' });
+    if (!side) return send(res, 400, { success: false, error: 'Please choose the bride or groom side.' });
     if (message.length > 500) return send(res, 400, { success: false, error: 'Your note is too long.' });
 
     const record = {
       id: randomUUID(),
       name,
       attendance,
+      side,
       message,
       createdAt: new Date().toISOString()
     };

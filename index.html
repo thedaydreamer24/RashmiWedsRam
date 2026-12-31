@@ -831,13 +831,6 @@ dialog[open]{animation:enter .36s ease-out}
               <input autocomplete="name" id="rsvp-name" name="name" maxlength="100" placeholder="Enter your full name" required/>
             </div>
             <div class="rsvp-field">
-              <label for="rsvp-side">Which side are you joining from?</label>
-              <select id="rsvp-side" name="side" required>
-                <option value="bride">Bride's side</option>
-                <option value="groom">Groom's side</option>
-              </select>
-            </div>
-            <div class="rsvp-field">
               <label for="rsvp-attendance">Will you be joining us?</label>
               <select id="rsvp-attendance" name="attendance" required>
                 <option value="yes">Yes, I’ll be there</option>
@@ -1372,7 +1365,6 @@ dialog[open]{animation:enter .36s ease-out}
     const form = new FormData(rsvpForm);
     const name = String(form.get('name') || '').trim();
     const attendance = String(form.get('attendance') || 'yes');
-    const side = String(form.get('side') || '');
     const note = String(form.get('message') || '').trim();
     const website = String(form.get('website') || '').trim();
     submitButton.disabled = true;
@@ -1382,7 +1374,7 @@ dialog[open]{animation:enter .36s ease-out}
       const response = await fetch('/api/rsvp', {
         method: 'POST',
         headers: {'Content-Type':'application/json'},
-        body: JSON.stringify({name, attendance, side, message: note, website})
+        body: JSON.stringify({name, attendance, message: note, website})
       });
       const result = await response.json();
       if (!response.ok || !result.success) throw new Error(result.error || 'Unable to save your response.');

@@ -27,6 +27,7 @@ async function readAllRecords() {
         id: String(row.id || ''),
         name: String(row.name || ''),
         attendance: row.attendance === 'yes' ? 'yes' : 'no',
+        side: row.side === 'bride' ? 'bride' : row.side === 'groom' ? 'groom' : '',
         message: String(row.message || ''),
         createdAt: String(row.createdAt || blob.uploadedAt || '')
       };

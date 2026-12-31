@@ -132,12 +132,13 @@ svg{display:block;flex:none;width:1em;height:1em;stroke:currentColor;fill:none;s
 .song[aria-pressed=true] .play-icon,.song[aria-pressed=false] .pause-icon{display:none}
 .song[aria-pressed=true] .pause-icon{animation:flicker 1.2s ease-in-out infinite alternate}
 .round{
-  width:10.3cqw;aspect-ratio:1;display:grid;place-items:center;position:relative;border-radius:100%;color:#90642b;
-  background:radial-gradient(circle at 45% 45%,#fffcf5,#f8efdf 86%);border:.34cqw solid #dfc9a6;
-  box-shadow:0 .8cqw 1.8cqw #7d552326,inset 0 0 1cqw #fff9;transition:filter .3s,transform .25s;
+  width:12.2cqw;aspect-ratio:1;display:grid;place-items:center;position:relative;border-radius:100%;color:#fff8e9;
+  background:linear-gradient(145deg,#922c42,#5e1126);border:.52cqw solid #e1c184;
+  box-shadow:0 .95cqw 2.1cqw #5e11264d,0 0 0 .75cqw #f5e4c6,inset 0 0 1.1cqw #fff4;transition:filter .3s,transform .25s;
 }
-.round:before{content:"";position:absolute;inset:-1.4cqw;border-radius:100%}
-.round svg{width:4.7cqw;height:4.7cqw;stroke-width:2.2}
+.round:before{content:"";position:absolute;inset:-1.8cqw;border-radius:100%}
+.round:after{content:attr(data-direction-label);position:absolute;top:calc(100% + .5cqw);left:50%;transform:translateX(-50%);font:600 2.15cqw/1 var(--sans);letter-spacing:.12em;color:#7a1728;white-space:nowrap}
+.round svg{width:5.6cqw;height:5.6cqw;stroke-width:2.6}
 .previous svg{transform:rotate(180deg)}
 .menu-button{position:absolute;top:6cqw;right:4.3cqw;width:9.15cqw;color:#9d733a}
 .menu-button svg{width:4.1cqw;height:4.1cqw;stroke-width:1.9}
@@ -811,13 +812,13 @@ dialog[open]{animation:enter .36s ease-out}
             <p class="countdown"></p>
           </div>
           <div class="actions">
-            <button class="primary" data-action="next">Continue to RSVP <svg><use href="#arrow"/></svg></button>
+            <button class="primary" data-action="next">Let Us Know <svg><use href="#arrow"/></svg></button>
             <button class="text-link" data-action="calendar"><svg><use href="#calendar-icon"/></svg>Save Both Dates</button>
           </div>
         </section>
-        <section aria-label="RSVP" class="page rsvp" data-label="your RSVP" hidden="">
+        <section aria-label="Let us know if you can join" class="page rsvp" data-label="your response" hidden="">
           <div class="heading">
-            <h2>Kindly RSVP</h2>
+            <h2>Can You Join Us?</h2>
             <p class="subtitle" lang="hi">कृपया अपनी उपस्थिति की पुष्टि करें</p>
           </div>
           <p class="rsvp-intro">We would love to celebrate with you. Please let us know if you can join us. Your Yes or No will be saved for the family.</p>
@@ -830,28 +831,28 @@ dialog[open]{animation:enter .36s ease-out}
             <div class="rsvp-field">
               <label for="rsvp-attendance">Will you be joining us?</label>
               <select id="rsvp-attendance" name="attendance" required>
-                <option value="yes">Joyfully accepts</option>
-                <option value="no">Regretfully declines</option>
+                <option value="yes">Yes, I’ll be there</option>
+                <option value="no">Sorry, I can’t make it</option>
               </select>
             </div>
 <div class="rsvp-field">
               <label for="rsvp-message">A note for the family <span>(optional)</span></label>
               <textarea id="rsvp-message" name="message" maxlength="500" placeholder="Share a note or let us know anything we should know."></textarea>
             </div>
-            <button class="primary rsvp-submit" type="submit">Send RSVP <svg><use href="#arrow"></use></svg></button>
+            <button class="primary rsvp-submit" type="submit">Send Response <svg><use href="#arrow"></use></svg></button>
             <p class="rsvp-note" id="rsvp-note">Your response will be saved securely. Thank you for letting us know.</p>
           </form>
         </section>
       </div>
 
       <footer>
-        <button class="round previous" data-action="prev" aria-label="Previous page"><svg><use href="#arrow"/></svg></button>
+        <button class="round previous" data-action="prev" data-direction-label="BACK" aria-label="Previous page"><svg><use href="#arrow"/></svg></button>
         <button class="page-index" aria-label="Choose a page" aria-haspopup="dialog">
           <span class="caption">the wedding invitation</span>
           <span class="counter">1 / 10</span>
           <span class="progress"></span>
         </button>
-        <button class="round next" data-action="next" aria-label="Next page"><svg><use href="#arrow"/></svg></button>
+        <button class="round next" data-action="next" data-direction-label="NEXT" aria-label="Next page"><svg><use href="#arrow"/></svg></button>
       </footer>
       <div class="breeze" aria-hidden="true"></div>
       <div class="confetti" aria-hidden="true"></div>
@@ -1351,7 +1352,7 @@ dialog[open]{animation:enter .36s ease-out}
     const note = String(form.get('message') || '').trim();
     const website = String(form.get('website') || '').trim();
     submitButton.disabled = true;
-    submitButton.textContent = 'Saving your RSVP…';
+    submitButton.textContent = 'Saving your response…';
     noteElement.textContent = 'Saving your response securely…';
     try {
       const response = await fetch('/api/rsvp', {
@@ -1360,13 +1361,13 @@ dialog[open]{animation:enter .36s ease-out}
         body: JSON.stringify({name, attendance, message: note, website})
       });
       const result = await response.json();
-      if (!response.ok || !result.success) throw new Error(result.error || 'Unable to save your RSVP.');
-      noteElement.textContent = 'Your RSVP has been saved. Thank you!';
-      submitButton.textContent = 'RSVP Saved';
+      if (!response.ok || !result.success) throw new Error(result.error || 'Unable to save your response.');
+      noteElement.textContent = 'Your response has been saved. Thank you!';
+      submitButton.textContent = 'Response Saved';
       rsvpForm.querySelectorAll('input,select,textarea').forEach(field => field.disabled = true);
     } catch (error) {
       submitButton.disabled = false;
-      submitButton.textContent = 'Send RSVP';
+      submitButton.textContent = 'Send Response';
       noteElement.textContent = error.message || 'We could not save your RSVP. Please try again.';
     }
   });
@@ -1399,6 +1400,28 @@ dialog[open]{animation:enter .36s ease-out}
         break;
     }
   });
+
+  // Tap the left half of the book to go back and the right half to continue.
+  let tapStart = null;
+  const isControlTarget = target => target instanceof Element && target.closest('button,a,input,select,textarea,label,form,[role="button"],[contenteditable="true"],[data-action],[data-page],dialog,.page-index,summary');
+  book.addEventListener('pointerdown', e => {
+    if (!['touch','pen'].includes(e.pointerType) || !e.isPrimary || menu.open || gallery.open || isControlTarget(e.target)) {
+      tapStart = null;
+      return;
+    }
+    tapStart = {x:e.clientX,y:e.clientY,target:e.target};
+  }, {passive:true});
+  book.addEventListener('pointerup', e => {
+    const start = tapStart;
+    tapStart = null;
+    if (!start || !['touch','pen'].includes(e.pointerType) || menu.open || gallery.open) return;
+    if (Math.abs(e.clientX-start.x)>14 || Math.abs(e.clientY-start.y)>14) return;
+    if (isControlTarget(start.target) || isControlTarget(e.target)) return;
+    const bounds = book.getBoundingClientRect();
+    if (e.clientX < bounds.left + bounds.width/2) turn(-1);
+    else turn(1);
+  }, {passive:true});
+  book.addEventListener('pointercancel', () => { tapStart = null; });
 
   let musicChosen = false;
   function changeMusicUI() {
